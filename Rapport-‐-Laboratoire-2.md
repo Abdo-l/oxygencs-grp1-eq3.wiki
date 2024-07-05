@@ -1,8 +1,8 @@
 # Laboratoire 2
 ## 1. Introduction
-Dans le cadre du cours *LOG680: Introduction à l'approche DevOps*, notre équipe a développé un pipeline d'intégration continue (CI) pour l'application Oxygen CS. Ce laboratoire a pour objectif d'automatiser le processus de développement, tester et déployer le logiciel, et intégrer la conteneurisation avec **Docker**.
+Dans le cadre du cours *LOG680: Introduction à l'approche DevOps*, notre équipe a développé une pipeline d'intégration continue (CI) pour l'application Oxygen CS. Ce laboratoire a pour objectif d'automatiser le processus de développement, tester et déployer le logiciel, et intégrer la conteneurisation avec **Docker**.
 
-Dans ce rapport, nous allons détailler notre structure de projet et la manière dont nous avons configuré notre pipeline CI. Nous allons aussi abordé les métriques d'évaluation que nous avons choisis.
+Dans ce rapport, nous allons détailler notre structure de projet et la manière dont nous avons configuré notre pipeline CI. Nous allons aussi aborder les métriques d'évaluation que nous avons choisies.
 
 ## 2. Répartition du travail
 Tout comme au laboratoire 1, nous avons utilisé le tableau **Kanban** sur **GitHub** pour gérer nos tâches. Chaque membre de l'équipe sélectionne ainsi les tâches qui lui sont adaptées et pour lesquelles il pense avoir le plus d'expertise. Les tâches à faire sont définies et listées sous forme de _issues_ dans le tableau Kanban.
@@ -30,7 +30,7 @@ Cette étape installe toutes les dépendances nécessaires pour exécuter l'appl
 ```
 
 ### 3.3 Exécution des tests d'intégration
-Nous devons faire des tests d'intégration pour s'assurer que tous les modules fonctionnent correctement ensemble. Nous utilison **pytest**, un framework de tests pour python.
+Nous devons faire des tests d'intégration pour s'assurer que tous les modules fonctionnent correctement ensemble. Nous utilisons **pytest**, un framework de tests pour python.
 ```
 - name: Run tests integration
   run: pipenv run python -m pytest test/test_integration.py
@@ -46,7 +46,7 @@ Le linting est fait pour uniformiser notre code (notamment, entre développeurs)
 ```
 
 ### 3.5 Construction de l'image Docker
-Nous devons utiliser **Docker** pour conteneuriser notre application afin qu'elle soit prête à être déployée. Le `Dockerifle` contient les instructions pour créer l'image. Voici le `Dockerfile` que nous utilisons:
+Nous devons utiliser **Docker** pour conteneuriser notre application afin qu'elle soit prête à être déployée. Le `Dockerfile` contient les instructions pour créer l'image. Voici le `Dockerfile` que nous utilisons:
 ```
 FROM python:3.8-slim
 WORKDIR /app
@@ -103,7 +103,7 @@ Nous l'avons choisie pour mesurer la stabilité du code à travers chaque itéra
 Cette métrique utilise la même méthode que celle des builds au point 4.3. Elle a été choisie pour mieux connaître la fiabilité des changements à travers chaque itération.
 
 ## 5. Conclusion
-Notre équipe a réussi à configurer et mettre en place une pipeline d'intégration continue (CI) pour l'application Oxygen CS. Le pipeline inclue des tests automatisés, du linting et formatage, et de la conteneurisation sur Docker. Il est exécuté à chaque changement apporté au code source afin de le valider et de le préparer pour un déploiement stable.
+Notre équipe a réussi à configurer et mettre en place une pipeline d'intégration continue (CI) pour l'application Oxygen CS. Le pipeline inclut des tests automatisés, du linting et formatage, et de la conteneurisation sur Docker. Il est exécuté à chaque changement apporté au code source afin de le valider et de le préparer pour un déploiement stable.
 
 Les métriques d'intégration continue que nous avons choisies permettent de surveiller de près la qualité et la performance du développement. Par exemple, nous pourrions l'utiliser pour identifier des goulots d'étranglement dans le but de savoir où mettre nos efforts.
 
