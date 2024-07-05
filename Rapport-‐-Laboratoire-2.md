@@ -13,7 +13,6 @@ Nous suivons la méthode Agile en discutant et répartissant les tâches à chaq
 Le pipeline assure une validation continue des modifications du code source. Cela garantit la stabilité de l'application. Nous avons choisi **GitHub Actions** comme outil pour notre pipeline CI, qui était facile à configurer puisque notre repo est déjà hosté sur GitHub. Le fichier `.github/workflows/github-actions.yml` est là où repose notre configuration de pipeline CI. Voici les étapes de notre workflow:
 
 ### 3.1 Déclenchement du pipeline: Le pipeline se déclenche à chaque "push" sur la branche "main". En effet, chaque modification apportée doit être immédiatement testée.
-
 ```
 on: 
   push:
@@ -23,18 +22,15 @@ on:
 
 ### 3.2 Installation des dépendances
 Cette étape installe toutes les dépendances nécessaires pour exécuter l'application grâce à **pipenv**, un gestionnaire de package.
-
 ```
 - name: Install Pipenv and dependencies
   run: |
     pip install pipenv
     pipenv install --dev
-
 ```
 
 ### 3.3 Exécution des tests d'intégration
 Nous devons faire des tests d'intégration pour s'assurer que tous les modules fonctionnent correctement ensemble. Nous utilison **pytest**, un framework de tests pour python.
-
 ```
 - name: Run tests integration
   run: pipenv run python -m pytest test/test_integration.py
@@ -42,7 +38,6 @@ Nous devons faire des tests d'intégration pour s'assurer que tous les modules f
 
 ### 3.4 Linting et formatage du code
 Le linting est fait pour uniformiser notre code (notamment, entre développeurs).
-
 ```
 - name: Lint and format code
   run: |
@@ -63,7 +58,6 @@ CMD ["pipenv", "run", "start"]
 
 ### 3.6 Déploiement de l'image Docker sur DockerHub
 Une fois que l'image Docker a été construite avec succès, elle est push vers **DockerHub**.
-
 ```
 - name: Push Docker image to DockerHub
   run: |
@@ -84,6 +78,7 @@ curl -X POST http://localhost:5000/insert_build_metric -H "Content-Type: applica
 ```
 
 Nous l'avons choisie pour évaluer l'efficacité du pipeline afin de détecter des goulots d'étranglement.
+
 ### 4.2 Temps moyen des builds dans une période
 Le calcul du temps moyen est fait par une requête SQL qui récupère et calcule le temps moyen de tous les builds.
 ```
